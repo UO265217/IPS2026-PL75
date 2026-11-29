@@ -14,6 +14,7 @@ import giis.ips.entrenamientos.UsoInstalacionDTO;
 import giis.ips.reservas.FranjaDTO;
 import giis.ips.reservas.InstalacionEntity;
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -157,6 +158,9 @@ public class JardineriaController {
 		l.setHoraInicio(leerHora(view.getSpHoraInicio(), view.getSpMinInicio()));
 		l.setHoraFin(leerHora(view.getSpHoraFin(), view.getSpMinFin()));
 		model.programar(l);
+		RegistroAcciones.registrar("Programar labor", l.getDescripcion().trim() + " · " + inst.getNombre() + " · "
+				+ getFecha().format(FECHA) + " · " + EntrenamientoModel.formatearHora(l.getHoraInicio()) + "-"
+				+ EntrenamientoModel.formatearHora(l.getHoraFin()) + " · " + jard.getNombreCompleto());
 
 		JOptionPane.showMessageDialog(view.getFrame(),
 				"Labor de jardinería programada.\n" + l.getDescripcion().trim() + " · " + inst.getNombre() + " · "

@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -94,6 +95,7 @@ public class GestionEmpleadosController {
 		model.modificarEmpleado(empleado, LocalDate.now());
 		model.modificarCuenta(empleado.getId(), usuario.isEmpty() ? "" : AltaEmpleadoController.validarUsuario(usuario),
 				new String(view.getTxtContrasena().getPassword()));
+		RegistroAcciones.registrar("Modificar empleado", empleado.getNombre() + " " + empleado.getApellido());
 		JOptionPane.showMessageDialog(view.getFrame(), "Empleado " + empleado.getNombre() + " "
 				+ empleado.getApellido() + " modificado correctamente", "Modificar empleado",
 				JOptionPane.INFORMATION_MESSAGE);
@@ -112,6 +114,7 @@ public class GestionEmpleadosController {
 		if (respuesta != JOptionPane.YES_OPTION)
 			return;
 		model.eliminarEmpleado(seleccionado.getId());
+		RegistroAcciones.registrar("Eliminar empleado", nombre);
 		JOptionPane.showMessageDialog(view.getFrame(), "Empleado " + nombre + " eliminado del sistema",
 				"Eliminar empleado", JOptionPane.INFORMATION_MESSAGE);
 		cargarEmpleados();

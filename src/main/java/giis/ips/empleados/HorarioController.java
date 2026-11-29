@@ -16,6 +16,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.table.DefaultTableModel;
 
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -163,6 +164,8 @@ public class HorarioController {
 					crearTurnoEspecifico(seleccionado.getId(), SwingUtil.getIsoDate(view.getDcFecha()), inicio, fin));
 		else
 			model.anyadirTurno(crearTurno(seleccionado.getId(), (String) view.getCbDia().getSelectedItem(), inicio, fin));
+		RegistroAcciones.registrar("Añadir turno", seleccionado.getNombre() + " " + seleccionado.getApellido() + " · "
+				+ (esEspecifico() ? "horario de día específico" : "horario periódico") + " · " + inicio + "-" + fin);
 		mostrarHorario();
 	}
 
@@ -186,6 +189,8 @@ public class HorarioController {
 			model.eliminarTurnoEspecifico(turno.getId());
 		else
 			model.eliminarTurno(turno.getId());
+		RegistroAcciones.registrar("Eliminar turno", seleccionado.getNombre() + " " + seleccionado.getApellido() + " · "
+				+ (esEspecifico() ? "horario de día específico" : "horario periódico"));
 		mostrarHorario();
 	}
 

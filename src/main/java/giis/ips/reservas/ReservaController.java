@@ -11,6 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -152,6 +153,8 @@ public class ReservaController {
 		r.setNombreUsuario(view.getTxtNombre().getText());
 		r.setNumeroTarjeta(view.getTxtTarjeta().getText());
 		model.reservar(r);
+		RegistroAcciones.registrar("Reservar instalación", inst.getNombre() + " · " + getFecha().format(FECHA) + " · "
+				+ formatearHora(r.getHoraInicio()) + "-" + formatearHora(r.getHoraFin()) + " · " + r.getNombreUsuario().trim());
 
 		String tarjeta = r.getNumeroTarjeta().trim();
 		JOptionPane.showMessageDialog(view.getFrame(),

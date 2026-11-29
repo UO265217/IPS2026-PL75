@@ -8,6 +8,7 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -55,6 +56,8 @@ public class AltaEmpleadoController {
 		String usuario = validarUsuario(view.getTxtUsuario().getText());
 		String contrasena = validarContrasena(new String(view.getTxtContrasena().getPassword()));
 		model.altaEmpleado(empleado, LocalDate.now(), usuario, contrasena);
+		RegistroAcciones.registrar("Alta de empleado", empleado.getNombre() + " " + empleado.getApellido() + " · "
+				+ empleado.getPosicion() + " · usuario " + usuario);
 		JOptionPane.showMessageDialog(view.getFrame(), "Empleado " + empleado.getNombre() + " " + empleado.getApellido()
 				+ " dado de alta correctamente", "Alta de empleado", JOptionPane.INFORMATION_MESSAGE);
 		limpiarFormulario();
