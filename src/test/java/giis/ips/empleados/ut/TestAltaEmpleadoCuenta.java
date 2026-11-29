@@ -42,8 +42,8 @@ class TestAltaEmpleadoCuenta {
 
 	private void assertError(String mensaje, Runnable accion) {
 		assertEquals(mensaje, assertThrows(ApplicationException.class, accion::run).getMessage());
-		assertEquals(9, model.getEmpleados().size(), "Si hay error no se debe guardar ningun empleado");
-		assertEquals(6, db.executeQueryArray("select id from usuario").size(), "ni ninguna cuenta");
+		assertEquals(10, model.getEmpleados().size(), "Si hay error no se debe guardar ningun empleado");
+		assertEquals(7, db.executeQueryArray("select id from usuario").size(), "ni ninguna cuenta");
 	}
 
 	@Test
