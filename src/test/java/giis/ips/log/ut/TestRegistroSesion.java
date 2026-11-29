@@ -34,13 +34,13 @@ class TestRegistroSesion {
 	}
 
 	@Test
-	void cadaAccionEsUnaLineaConFechaUsuarioRolAccionYDetalle() throws IOException {
+	void cadaAccionEsUnaLineaConFechaUsuarioAccionYDetalle() throws IOException {
 		RegistroSesion r = new RegistroSesion(carpeta, ana, inicio);
 		r.registrar(inicio, "Inicio de sesión", "cuenta ana");
 		r.registrar(inicio.plusMinutes(5), "Alta de empleado", "Hugo Fernández");
 		List<String> lineas = Files.readAllLines(r.getFichero());
-		assertEquals(List.of("2026-11-29 10:02:41 | ana | Gerente | Inicio de sesión | cuenta ana",
-				"2026-11-29 10:07:41 | ana | Gerente | Alta de empleado | Hugo Fernández"), lineas);
+		assertEquals(List.of("2026-11-29 10:02:41 | ana | Inicio de sesión | cuenta ana",
+				"2026-11-29 10:07:41 | ana | Alta de empleado | Hugo Fernández"), lineas);
 	}
 
 	@Test
@@ -65,13 +65,13 @@ class TestRegistroSesion {
 		r.registrar(inicio, "Reservar instalación", "Pista 1 | 18:00\nsegunda línea");
 		List<String> lineas = Files.readAllLines(r.getFichero());
 		assertEquals(1, lineas.size());
-		assertEquals(5, lineas.get(0).split(" \\| ", -1).length);
+		assertEquals(4, lineas.get(0).split(" \\| ", -1).length);
 	}
 
 	@Test
 	void unDetalleVacioSeAdmite() throws IOException {
 		RegistroSesion r = new RegistroSesion(carpeta, ana, inicio);
 		r.registrar(inicio, "Cierre de sesión", null);
-		assertEquals("2026-11-29 10:02:41 | ana | Gerente | Cierre de sesión | ", Files.readAllLines(r.getFichero()).get(0));
+		assertEquals("2026-11-29 10:02:41 | ana | Cierre de sesión | ", Files.readAllLines(r.getFichero()).get(0));
 	}
 }

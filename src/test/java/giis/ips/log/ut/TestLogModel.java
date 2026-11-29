@@ -88,7 +88,6 @@ class TestLogModel {
 		assertEquals("2026-11-27 09:45:12", l.getFechaHora());
 		assertEquals("09:45:12", l.getHora());
 		assertEquals("marta", l.getUsuario());
-		assertEquals("Entrenador", l.getRol());
 		assertEquals("Pista 2", l.getDetalle());
 	}
 

@@ -8,13 +8,12 @@ import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-import giis.ips.login.MenuPrincipal;
 import giis.ips.login.Sesion;
 import giis.ips.util.UnexpectedException;
 
 /**
  * Fichero de log de una sesion (HU 37117): logs/&lt;usuario&gt;/aaaa-MM-dd_HH-mm-ss.log. Una linea por accion con
- * fecha y hora, usuario, rol, accion y detalle separados por " | ". El fichero solo crece: cada linea se anyade
+ * fecha y hora, usuario, accion y detalle separados por " | ". El fichero solo crece: cada linea se anyade
  * al final y nunca se modifica ni se borra una anterior
  */
 public class RegistroSesion {
@@ -25,11 +24,9 @@ public class RegistroSesion {
 
 	private final Path fichero;
 	private final String usuario;
-	private final String rol;
 
 	public RegistroSesion(Path carpetaLogs, Sesion sesion, LocalDateTime inicio) {
 		this.usuario = sesion.getNombreUsuario();
-		this.rol = MenuPrincipal.nombreRol(sesion.getRol());
 		this.fichero = carpetaLogs.resolve(usuario).resolve(inicio.format(FICHERO) + ".log");
 	}
 
@@ -39,7 +36,7 @@ public class RegistroSesion {
 
 	/** Anyade una linea al final del fichero, creandolo (y su carpeta) si es la primera */
 	public synchronized void registrar(LocalDateTime momento, String accion, String detalle) {
-		String linea = String.join(SEPARADOR, momento.format(LINEA), usuario, rol, limpiar(accion), limpiar(detalle))
+		String linea = String.join(SEPARADOR, momento.format(LINEA), usuario, limpiar(accion), limpiar(detalle))
 				+ System.lineSeparator();
 		try {
 			Files.createDirectories(fichero.getParent());

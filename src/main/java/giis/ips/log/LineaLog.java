@@ -10,14 +10,12 @@ public class LineaLog {
 
 	private final String fechaHora;
 	private final String usuario;
-	private final String rol;
 	private final String accion;
 	private final String detalle;
 
-	public LineaLog(String fechaHora, String usuario, String rol, String accion, String detalle) {
+	public LineaLog(String fechaHora, String usuario, String accion, String detalle) {
 		this.fechaHora = fechaHora;
 		this.usuario = usuario;
-		this.rol = rol;
 		this.accion = accion;
 		this.detalle = detalle;
 	}

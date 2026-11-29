@@ -85,9 +85,9 @@ public class LogModel {
 			for (String linea : Files.readAllLines(fichero, StandardCharsets.UTF_8)) {
 				if (linea.trim().isEmpty())
 					continue;
-				String[] c = linea.split(java.util.regex.Pattern.quote(RegistroSesion.SEPARADOR), 5);
+				String[] c = linea.split(java.util.regex.Pattern.quote(RegistroSesion.SEPARADOR), 4);
 				lineas.add(new LineaLog(c[0], c.length > 1 ? c[1] : "", c.length > 2 ? c[2] : "",
-						c.length > 3 ? c[3] : "", c.length > 4 ? c[4].trim() : ""));
+						c.length > 3 ? c[3].trim() : ""));
 			}
 			return lineas;
 		} catch (IOException e) {
