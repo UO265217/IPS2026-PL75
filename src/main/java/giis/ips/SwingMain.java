@@ -101,7 +101,7 @@ public class SwingMain {
 		case RESERVAR_INSTALACION:
 			return () -> new ReservaController(new ReservaModel(), new ReservaView()).initController();
 		case ASIGNAR_ENTRENAMIENTO:
-			return () -> new EntrenamientoController(new EntrenamientoModel(), new EntrenamientoView())
+			return () -> new EntrenamientoController(new EntrenamientoModel(), new EntrenamientoView(), sesion)
 					.initController();
 		case PROGRAMAR_JARDINERIA:
 			return () -> new JardineriaController(new JardineriaModel(), new JardineriaView()).initController();

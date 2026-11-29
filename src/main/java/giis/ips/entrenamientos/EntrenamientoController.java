@@ -13,6 +13,8 @@ import javax.swing.JSpinner;
 import giis.ips.reservas.InstalacionEntity;
 import giis.ips.util.ApplicationException;
 import giis.ips.log.RegistroAcciones;
+import giis.ips.login.Rol;
+import giis.ips.login.Sesion;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -27,12 +29,14 @@ public class EntrenamientoController {
 
 	private EntrenamientoModel model;
 	private EntrenamientoView view;
+	private Sesion sesion; // quien asigna: el entrenador solo ve su equipo
 	private List<EquipoEntity> equipos;
 	private List<InstalacionEntity> instalaciones;
 
-	public EntrenamientoController(EntrenamientoModel m, EntrenamientoView v) {
+	public EntrenamientoController(EntrenamientoModel m, EntrenamientoView v, Sesion sesion) {
 		this.model = m;
 		this.view = v;
+		this.sesion = sesion;
 		this.initView();
 	}
 
@@ -49,7 +53,7 @@ public class EntrenamientoController {
 	}
 
 	public void initView() {
-		equipos = model.getEquipos();
+		equipos = model.getEquipos(sesion);
 		DefaultComboBoxModel<String> ce = new DefaultComboBoxModel<>();
 		for (EquipoEntity e : equipos)
 			ce.addElement(e.getNombre());
@@ -136,7 +140,9 @@ public class EntrenamientoController {
 	public void asignar() {
 		EquipoEntity equipo = getEquipo();
 		if (equipo == null)
-			throw new ApplicationException("Hay que seleccionar un equipo");
+			throw new ApplicationException(sesion.getRol() == Rol.GERENTE ? "Hay que seleccionar un equipo"
+					: "No tienes ningún equipo asignado");
+		model.exigirEquipoPropio(sesion, equipo.getId());
 		InstalacionEntity inst = getInstalacion();
 		if (inst == null)
 			throw new ApplicationException("Hay que seleccionar una instalación");
