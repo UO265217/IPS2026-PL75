@@ -13,7 +13,7 @@ import net.miginfocom.swing.MigLayout;
 
 /**
  * Pantalla del gerente para consultar el log de acciones (HU 37117): elige un usuario y una de sus sesiones
- * en dos desplegables y ve las acciones de esa sesion, la mas reciente primero
+ * en dos desplegables (uno junto al otro) y ve las acciones de esa sesion, la mas reciente primero
  */
 @Getter
 public class LogView {
@@ -38,33 +38,34 @@ public class LogView {
 		frame.setBounds(0, 0, 820, 520);
 		frame.setLocationRelativeTo(null);
 		frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE); // No se cierra la app al cerrar
-		frame.getContentPane().setLayout(new MigLayout("insets 10", "[right][grow, fill]", "[][][][grow, fill][]"));
+		frame.getContentPane().setLayout(new MigLayout("insets 10", "[][][][][grow, fill]", "[][][grow, fill][]"));
 
+		// Usuario y sesion en la misma fila
 		cbUsuario = new JComboBox<>();
 		cbUsuario.setName("cbUsuario");
 		JLabel lblUsuario = new JLabel("Usuario:");
 		lblUsuario.setLabelFor(cbUsuario);
 		frame.getContentPane().add(lblUsuario);
-		frame.getContentPane().add(cbUsuario, "w 250!, left, wrap");
+		frame.getContentPane().add(cbUsuario, "w 200!");
 
 		cbSesion = new JComboBox<>();
 		cbSesion.setName("cbSesion");
 		JLabel lblSesion = new JLabel("Sesión:");
 		lblSesion.setLabelFor(cbSesion);
-		frame.getContentPane().add(lblSesion);
-		frame.getContentPane().add(cbSesion, "w 250!, left, wrap");
+		frame.getContentPane().add(lblSesion, "gapleft 20");
+		frame.getContentPane().add(cbSesion, "w 240!, wrap");
 
 		lblRuta = new JLabel(" ");
 		lblRuta.setName("lblRuta");
-		frame.getContentPane().add(lblRuta, "skip 1, wrap");
+		frame.getContentPane().add(lblRuta, "span 5, wrap");
 
 		tabLineas = new JTable();
 		tabLineas.setName("tabLineas");
-		frame.getContentPane().add(new JScrollPane(tabLineas), "span 2, grow, wrap");
+		frame.getContentPane().add(new JScrollPane(tabLineas), "span 5, grow, wrap");
 
 		lblEstado = new JLabel(" ");
 		lblEstado.setName("lblEstado");
-		frame.getContentPane().add(lblEstado, "span 2, split 2, growx");
+		frame.getContentPane().add(lblEstado, "span 4, growx");
 
 		btnCerrar = new JButton("Cerrar");
 		btnCerrar.setName("btnCerrar");
