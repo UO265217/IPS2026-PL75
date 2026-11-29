@@ -23,9 +23,8 @@ class TestMenuPrincipal {
 	@Test
 	void cadaRolTieneSuTipoDeMenu() {
 		assertEquals(Tipo.GERENTE, MenuPrincipal.tipoDe(Rol.GERENTE));
-		assertEquals(Tipo.EXTERNO, MenuPrincipal.tipoDe(Rol.INVITADO));
 		for (Rol r : Rol.values())
-			if (r != Rol.GERENTE && r != Rol.INVITADO)
+			if (r != Rol.GERENTE)
 				assertEquals(Tipo.EMPLEADO, MenuPrincipal.tipoDe(r), r.name());
 	}
 
@@ -35,8 +34,8 @@ class TestMenuPrincipal {
 	}
 
 	@Test
-	void elExternoSoloVeReservar() {
-		assertEquals(List.of(Funcionalidad.RESERVAR_INSTALACION), MenuPrincipal.opciones(Rol.INVITADO));
+	void elGestorDeInstalacionesSoloVeSuHorario() {
+		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL), MenuPrincipal.opciones(Rol.GESTOR_INSTALACIONES));
 	}
 
 	@Test
@@ -72,8 +71,7 @@ class TestMenuPrincipal {
 	}
 
 	@Test
-	void elNombreMostradoEsElUsuarioOInvitado() {
-		assertEquals("Invitado", MenuPrincipal.nombreMostrado(new Sesion(Rol.INVITADO, null, 0)));
+	void elNombreMostradoEsElUsuario() {
 		assertEquals("ana", MenuPrincipal.nombreMostrado(new Sesion(Rol.GERENTE, "ana", 3)));
 	}
 
@@ -81,12 +79,10 @@ class TestMenuPrincipal {
 	void lasEtiquetasDelRolSonLegibles() {
 		assertEquals("Gerente", MenuPrincipal.nombreRol(Rol.GERENTE));
 		assertEquals("Gestor de instalaciones", MenuPrincipal.nombreRol(Rol.GESTOR_INSTALACIONES));
-		assertEquals("Usuario externo", MenuPrincipal.nombreRol(Rol.INVITADO));
 	}
 
 	@Test
-	void elBotonDeSalidaDependeDeSiHayCuenta() {
-		assertEquals("Salir del modo invitado", MenuPrincipal.textoSalida(new Sesion(Rol.INVITADO, null, 0)));
+	void elBotonDeSalidaCierraLaSesion() {
 		assertEquals("Cerrar sesión", MenuPrincipal.textoSalida(new Sesion(Rol.GERENTE, "ana", 3)));
 	}
 }

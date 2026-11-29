@@ -25,9 +25,9 @@ class TestPermisos {
 	}
 
 	@Test
-	void invitadoSoloPuedeReservar() {
-		assertEquals(EnumSet.of(Funcionalidad.RESERVAR_INSTALACION), Permisos.deRol(Rol.INVITADO));
-		assertFalse(Permisos.puedeAcceder(Rol.INVITADO, Funcionalidad.ALTA_EMPLEADOS));
+	void soloElGerenteReservaInstalaciones() {
+		for (Rol r : Rol.values())
+			assertEquals(r == Rol.GERENTE, Permisos.puedeAcceder(r, Funcionalidad.RESERVAR_INSTALACION), r.name());
 	}
 
 	@Test
@@ -43,7 +43,7 @@ class TestPermisos {
 	@Test
 	void todoEmpleadoVeSuHorario() {
 		for (Rol r : Rol.values())
-			assertEquals(!r.esInvitado(), Permisos.puedeAcceder(r, Funcionalidad.MI_HORARIO_SEMANAL), r.name());
+			assertTrue(Permisos.puedeAcceder(r, Funcionalidad.MI_HORARIO_SEMANAL), r.name());
 	}
 
 	@Test
@@ -55,8 +55,9 @@ class TestPermisos {
 	}
 
 	@Test
-	void gestorDeInstalacionesSoloTieneLasReservas() {
-		assertTrue(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.RESERVAR_INSTALACION));
+	void gestorDeInstalacionesSoloVeSuHorario() {
+		assertEquals(EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL), Permisos.deRol(Rol.GESTOR_INSTALACIONES));
+		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.RESERVAR_INSTALACION));
 		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.ASIGNAR_ENTRENAMIENTO));
 		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.PROGRAMAR_JARDINERIA));
 	}
@@ -64,13 +65,14 @@ class TestPermisos {
 	@Test
 	void sinPermisoSeAvisaYNoSeEjecuta() {
 		ApplicationException ex = assertThrows(ApplicationException.class,
-				() -> Permisos.exigir(Rol.INVITADO, Funcionalidad.ALTA_EMPLEADOS));
+				() -> Permisos.exigir(Rol.ENTRENADOR, Funcionalidad.ALTA_EMPLEADOS));
 		assertEquals("No tienes permiso para acceder a \"Alta de empleados\"", ex.getMessage());
 	}
 
 	@Test
 	void conPermisoNoHayAviso() {
-		Permisos.exigir(Rol.INVITADO, Funcionalidad.RESERVAR_INSTALACION);
+		Permisos.exigir(Rol.GERENTE, Funcionalidad.RESERVAR_INSTALACION);
+		Permisos.exigir(Rol.ENTRENADOR, Funcionalidad.ASIGNAR_ENTRENAMIENTO);
 		Permisos.exigir(Rol.GERENTE, Funcionalidad.ALTA_EMPLEADOS);
 	}
 }

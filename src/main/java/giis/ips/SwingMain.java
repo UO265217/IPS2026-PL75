@@ -63,7 +63,7 @@ public class SwingMain {
 		});
 	}
 
-	/** Pantalla de acceso; al entrar (con cuenta o como invitado) se abre el menu con la sesion obtenida */
+	/** Pantalla de acceso; al entrar con una cuenta se abre el menu con la sesion obtenida */
 	private static void mostrarLogin() {
 		new LoginController(new LoginModel(), new LoginView(), sesion -> {
 			SwingMain window = new SwingMain(sesion);
@@ -118,14 +118,14 @@ public class SwingMain {
 		return boton;
 	}
 
-	/** Linea con el nombre del usuario (o "Invitado") y su rol */
+	/** Linea con el nombre del usuario y su rol */
 	private JLabel etiquetaSesion() {
 		JLabel lblUsuario = new JLabel(" Sesión: " + MenuPrincipal.nombreMostrado(sesion) + " (" + MenuPrincipal.nombreRol(sesion.getRol()) + ")");
 		lblUsuario.setName("lblUsuario");
 		return lblUsuario;
 	}
 
-	/** Cerrar la sesion (o salir del modo invitado) vuelve a la pantalla de acceso */
+	/** Cerrar la sesion vuelve a la pantalla de acceso */
 	private JButton botonSalida() {
 		JButton btnCerrarSesion = new JButton(MenuPrincipal.textoSalida(sesion));
 		btnCerrarSesion.setName("btnCerrarSesion");
