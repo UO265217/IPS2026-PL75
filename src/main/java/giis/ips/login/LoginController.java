@@ -23,7 +23,6 @@ public class LoginController {
 
 	public void initController() {
 		view.getBtnEntrar().addActionListener(e -> SwingUtil.exceptionWrapper(() -> entrar()));
-		view.getBtnInvitado().addActionListener(e -> SwingUtil.exceptionWrapper(() -> entrarComoInvitado()));
 	}
 
 	public void initView() {
@@ -34,10 +33,6 @@ public class LoginController {
 		Sesion sesion = model.iniciarSesion(view.getTxtUsuario().getText(),
 				new String(view.getTxtContrasena().getPassword()));
 		abrir(sesion);
-	}
-
-	public void entrarComoInvitado() {
-		abrir(model.entrarComoInvitado());
 	}
 
 	private void abrir(Sesion sesion) {

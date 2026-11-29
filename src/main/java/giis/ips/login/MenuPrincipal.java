@@ -9,9 +9,9 @@ import java.util.List;
  */
 public final class MenuPrincipal {
 
-	/** Los tres menus diferenciados */
+	/** Los dos menus diferenciados */
 	public enum Tipo {
-		GERENTE, EMPLEADO, EXTERNO
+		GERENTE, EMPLEADO
 	}
 
 	public static final String MENSAJE_SIN_OPCIONES = "No tienes funcionalidades asignadas para tu puesto";
@@ -22,8 +22,6 @@ public final class MenuPrincipal {
 	public static Tipo tipoDe(Rol rol) {
 		if (rol == Rol.GERENTE)
 			return Tipo.GERENTE;
-		if (rol.esInvitado())
-			return Tipo.EXTERNO;
 		return Tipo.EMPLEADO;
 	}
 
@@ -41,17 +39,17 @@ public final class MenuPrincipal {
 		return opciones(rol).isEmpty();
 	}
 
-	/** Nombre de usuario de la sesion o "Invitado" si entro sin cuenta */
+	/** Nombre de usuario de la sesion */
 	public static String nombreMostrado(Sesion sesion) {
-		return sesion.esInvitado() ? "Invitado" : sesion.getNombreUsuario();
+		return sesion.getNombreUsuario();
 	}
 
-	/** Nombre legible del rol: el de su posicion o "Usuario externo" para el invitado */
+	/** Nombre legible del rol: el de su posicion */
 	public static String nombreRol(Rol rol) {
-		return rol.esInvitado() ? "Usuario externo" : rol.getPosicion().getNombre();
+		return rol.getPosicion().getNombre();
 	}
 
 	public static String textoSalida(Sesion sesion) {
-		return sesion.esInvitado() ? "Salir del modo invitado" : "Cerrar sesión";
+		return "Cerrar sesión";
 	}
 }

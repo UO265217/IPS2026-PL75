@@ -103,7 +103,7 @@ create table labor_jardineria (
 );
 
 --Cuentas de acceso de los empleados (HU 37116). El rol de una cuenta es la posicion del empleado al que pertenece;
---quien entra como invitado no tiene cuenta. Un empleado tiene como mucho una cuenta
+--Un empleado tiene como mucho una cuenta
 create table usuario (
     id integer primary key autoincrement,
     nombreUsuario varchar(30) not null unique

@@ -18,7 +18,7 @@ import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
 
 /**
- * Pruebas de la HU 37116 (login con roles o invitado): reglas de negocio del modelo contra la base de datos
+ * Pruebas de la HU 37116 (login con roles): reglas de negocio del modelo contra la base de datos
  * con las cuentas de ejemplo de data.sql (contrasena = nombre de usuario + 123)
  */
 class TestLoginModel {
@@ -43,7 +43,6 @@ class TestLoginModel {
 		Sesion s = model.iniciarSesion(usuario, usuario + "123");
 		assertEquals(rol, s.getRol());
 		assertEquals(usuario, s.getNombreUsuario());
-		assertFalse(s.esInvitado());
 	}
 
 	@Test
@@ -102,17 +101,6 @@ class TestLoginModel {
 	void cuentaDeEmpleadoConPosicionSinRol() {
 		db.executeUpdate("update empleado set posicion = 'DESCONOCIDA' where dni = '11111111H'");
 		assertError("La cuenta no tiene un rol válido", () -> model.iniciarSesion("ana", "ana123"));
-	}
-
-	// ---- Invitado ----
-
-	@Test
-	void invitadoEntraSinCuenta() {
-		Sesion s = model.entrarComoInvitado();
-		assertEquals(Rol.INVITADO, s.getRol());
-		assertTrue(s.esInvitado());
-		assertNull(s.getNombreUsuario());
-		assertEquals(0, s.getEmpleadoId());
 	}
 
 	private void assertError(String mensaje, Runnable accion) {

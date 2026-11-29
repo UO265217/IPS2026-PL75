@@ -6,7 +6,7 @@ import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
 
 /**
- * Acceso a datos y reglas de negocio del login (HU 37116): inicio de sesion con una cuenta o entrada como invitado.
+ * Acceso a datos y reglas de negocio del login (HU 37116): inicio de sesion con una cuenta.
  * Si el usuario no existe o la contrasena no coincide se da el mismo error, para no revelar que cuentas existen.
  */
 public class LoginModel {
@@ -28,11 +28,6 @@ public class LoginModel {
 		Rol rol = Rol.deEmpleado((String) filas.get(0)[1]);
 		validateCondition(rol != null, "La cuenta no tiene un rol válido");
 		return new Sesion(rol, usuario, ((Number) filas.get(0)[0]).intValue());
-	}
-
-	/** El invitado entra sin cuenta, con el rol de invitado */
-	public Sesion entrarComoInvitado() {
-		return new Sesion(Rol.INVITADO, null, 0);
 	}
 
 	private void validateCondition(boolean condition, String message) {

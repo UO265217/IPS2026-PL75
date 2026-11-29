@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import giis.ips.util.Database;
 
 /**
- * Pruebas del esquema de la HU 37116 (login con roles o invitado): tabla usuario y sus datos de ejemplo.
+ * Pruebas del esquema de la HU 37116 (login con roles): tabla usuario y sus datos de ejemplo.
  * El rol de un usuario es la posicion del empleado al que pertenece la cuenta.
  */
 class TestUsuarioEsquema {

@@ -6,9 +6,9 @@ import java.util.Set;
 import giis.ips.util.ApplicationException;
 
 /**
- * Que puede hacer cada rol (HU 37116). El gerente accede a todo; el invitado (usuario externo) solo puede reservar
- * instalaciones; cada empleado accede a las funcionalidades de su posicion (el gestor de instalaciones a las reservas,
- * el entrenador a los entrenamientos, jardineria a sus labores) y a ver su propio horario
+ * Que puede hacer cada rol (HU 37116). El gerente accede a todo, incluido reservar instalaciones para los usuarios
+ * externos; cada empleado accede a las funcionalidades de su posicion (el entrenador a los entrenamientos,
+ * jardineria a sus labores) y a ver su propio horario
  */
 public final class Permisos {
 
@@ -20,12 +20,8 @@ public final class Permisos {
 		switch (rol) {
 		case GERENTE:
 			return EnumSet.allOf(Funcionalidad.class);
-		case INVITADO:
-			return EnumSet.of(Funcionalidad.RESERVAR_INSTALACION);
 		case ENTRENADOR:
 			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.ASIGNAR_ENTRENAMIENTO);
-		case GESTOR_INSTALACIONES:
-			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.RESERVAR_INSTALACION);
 		case JARDINERIA:
 			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.PROGRAMAR_JARDINERIA);
 		default:

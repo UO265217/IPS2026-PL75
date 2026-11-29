@@ -1,7 +1,6 @@
 package giis.ips.login.ut;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -10,7 +9,7 @@ import giis.ips.empleados.Posicion;
 import giis.ips.login.Rol;
 
 /**
- * Pruebas de los roles de la HU 37116: cada posicion de empleado es un rol y existe el rol invitado
+ * Pruebas de los roles de la HU 37116: cada posicion de empleado es un rol
  */
 class TestRol {
 
@@ -21,10 +20,9 @@ class TestRol {
 	}
 
 	@Test
-	void invitadoNoEsDeNingunEmpleado() {
-		assertTrue(Rol.INVITADO.esInvitado());
-		assertEquals(null, Rol.INVITADO.getPosicion());
-		assertFalse(Rol.GERENTE.esInvitado());
+	void todoRolEsDeUnaPosicion() {
+		for (Rol r : Rol.values())
+			assertTrue(r.getPosicion() != null, r.name());
 	}
 
 	@Test

@@ -11,7 +11,7 @@ import lombok.Getter;
 import net.miginfocom.swing.MigLayout;
 
 /**
- * Pantalla de inicio de sesion (HU 37116): usuario y contrasena, o entrar como invitado
+ * Pantalla de inicio de sesion (HU 37116): usuario y contrasena
  */
 @Getter
 public class LoginView {
@@ -21,7 +21,6 @@ public class LoginView {
 	private JTextField txtUsuario;
 	private JPasswordField txtContrasena;
 	private JButton btnEntrar;
-	private JButton btnInvitado;
 
 	public LoginView() {
 		initialize();
@@ -31,7 +30,7 @@ public class LoginView {
 		frame = new JFrame();
 		frame.setTitle("Iniciar sesión");
 		frame.setName("Login");
-		frame.setBounds(0, 0, 340, 210);
+		frame.setBounds(0, 0, 340, 180);
 		frame.setLocationRelativeTo(null);
 		frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		frame.getContentPane().setLayout(new MigLayout("", "[right][grow]", ""));
@@ -46,13 +45,9 @@ public class LoginView {
 		txtContrasena.setName("txtContrasena");
 		frame.getContentPane().add(txtContrasena, "growx, wrap");
 
-		btnInvitado = new JButton("Entrar como invitado");
-		btnInvitado.setName("btnInvitado");
-		frame.getContentPane().add(btnInvitado, "span 2, split 2, right, gaptop 15");
-
 		btnEntrar = new JButton("Entrar");
 		btnEntrar.setName("btnEntrar");
-		frame.getContentPane().add(btnEntrar);
+		frame.getContentPane().add(btnEntrar, "span 2, right, gaptop 15");
 		frame.getRootPane().setDefaultButton(btnEntrar); // Enter inicia sesion
 	}
 }
