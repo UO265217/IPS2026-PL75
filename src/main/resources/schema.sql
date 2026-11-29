@@ -48,9 +48,12 @@ create table instalacion (
     nombre varchar(50) not null unique
 );
 
+--Cada equipo tiene un entrenador (empleado) y un entrenador solo entrena a un equipo. Solo el entrenador de un
+--equipo (o el gerente) asigna sus entrenamientos. Es null si el equipo se queda sin entrenador (HU 36124)
 create table equipo (
     id integer primary key autoincrement,
-    nombre varchar(50) not null unique
+    nombre varchar(50) not null unique,
+    entrenadorId integer unique references empleado(id)
 );
 
 --Usos de las instalaciones por los equipos de la entidad (HU 35206 y 36124). Tras acabar cualquiera

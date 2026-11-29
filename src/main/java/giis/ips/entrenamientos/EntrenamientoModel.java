@@ -8,6 +8,8 @@ import java.util.List;
 
 import org.apache.commons.dbutils.QueryRunner;
 
+import giis.ips.login.Rol;
+import giis.ips.login.Sesion;
 import giis.ips.reservas.InstalacionEntity;
 import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
@@ -39,6 +41,26 @@ public class EntrenamientoModel {
 	/** Equipos ordenados por nombre */
 	public List<EquipoEntity> getEquipos() {
 		return db.executeQueryPojo(EquipoEntity.class, "select id, nombre from equipo order by nombre");
+	}
+
+	/**
+	 * Equipos a los que puede asignar entrenamientos quien tiene la sesion: el gerente, todos; el entrenador,
+	 * solo el equipo que entrena (ninguno si no tiene equipo)
+	 */
+	public List<EquipoEntity> getEquipos(Sesion sesion) {
+		if (sesion.getRol() == Rol.GERENTE)
+			return getEquipos();
+		return db.executeQueryPojo(EquipoEntity.class,
+				"select id, nombre from equipo where entrenadorId = ? order by nombre", sesion.getEmpleadoId());
+	}
+
+	/** Un entrenador solo asigna entrenamientos a su equipo; el gerente, a cualquiera */
+	public void exigirEquipoPropio(Sesion sesion, int equipoId) {
+		if (sesion.getRol() == Rol.GERENTE)
+			return;
+		boolean esSuyo = !db.executeQueryArray("select id from equipo where id = ? and entrenadorId = ?", equipoId,
+				sesion.getEmpleadoId()).isEmpty();
+		validateCondition(esSuyo, "Solo puedes asignar entrenamientos a tu equipo");
 	}
 
 	/** Instalaciones ordenadas por nombre */

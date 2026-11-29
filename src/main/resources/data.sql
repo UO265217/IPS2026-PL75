@@ -18,7 +18,8 @@ insert into empleado(nombre, apellido, dni, telefono, fechaNacimiento, tipo, pos
     ('Lucía', 'Gómez', '77777777B', '600777777', '1992-09-25', 'NO_DEPORTIVO', 'ENCARGADO_TIENDA', 28000),
     ('Pedro', 'Sanz', '88888888Y', '600888888', '1975-12-01', 'NO_DEPORTIVO', 'JARDINERIA', 21000),
     ('Sara', 'Vidal', '99999999R', '600999999', '1985-06-18', 'NO_DEPORTIVO', 'DIRECTOR_COMUNICACIONES', 45000),
-    ('Marcos', 'Díaz', '23456789D', '600123456', '1990-04-12', 'NO_DEPORTIVO', 'JARDINERIA', 21000);
+    ('Marcos', 'Díaz', '23456789D', '600123456', '1990-04-12', 'NO_DEPORTIVO', 'JARDINERIA', 21000),
+    ('Raúl', 'Mora', '13572468F', '600121212', '1982-01-25', 'DEPORTIVO', 'ENTRENADOR', 70000);
 
 --Horarios de ejemplo (minutos desde las 00:00; dia 1=lunes ... 7=domingo)
 --Ana (gerente): lunes a viernes de 9:00 a 14:00 y los lunes tambien de 16:00 a 18:00 (27 h)
@@ -78,7 +79,11 @@ insert into horario_especifico(empleadoId, fecha, horaInicio, horaFin)
 
 --Instalaciones, equipos y usos de las instalaciones por los equipos (HU 35206)
 insert into instalacion(nombre) values ('Estadio'), ('Campo de entrenamiento 1'), ('Pabellón');
-insert into equipo(nombre) values ('Primer equipo'), ('Juvenil A');
+--Cada equipo con su entrenador: Marta entrena al primer equipo y Raul al juvenil
+insert into equipo(nombre, entrenadorId)
+    select 'Primer equipo', id from empleado where dni = '33333333P';
+insert into equipo(nombre, entrenadorId)
+    select 'Juvenil A', id from empleado where dni = '13572468F';
 
 --Campo de entrenamiento 1, lunes 2 de noviembre de 2026: entrenamiento del juvenil de 10:00 a 12:00 (no se
 --puede reservar hasta las 13:30) y una reserva externa de 18:00 a 19:30. Quedan libres 8:00-10:00, 13:30-18:00
@@ -135,3 +140,5 @@ insert into usuario(nombreUsuario, contrasena, empleadoId)
     select 'pedro', '2702cb34ee041711b9df0c67a8d5c9de02110c80e3fc966ba8341456dbc9ef2b', id from empleado where dni = '88888888Y';
 insert into usuario(nombreUsuario, contrasena, empleadoId)
     select 'marcos', 'd52d73c7f98eaf8689eb9203765ff63c991ae2948d84ca348ab5d986ebeb6ff6', id from empleado where dni = '23456789D';
+insert into usuario(nombreUsuario, contrasena, empleadoId)
+    select 'raul', '16f04c3e2876cf0054398f1093f0e6913ecb5064cb60ae6bee899c0e16f46418', id from empleado where dni = '13572468F';
