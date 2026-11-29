@@ -2,6 +2,7 @@ package giis.ips;
 
 import giis.ips.util.Database;
 import giis.ips.util.SwingUtil;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.login.Funcionalidad;
 import giis.ips.login.LoginController;
 import giis.ips.login.LoginModel;
@@ -32,6 +33,8 @@ import giis.ips.reservas.ReservaView;
 
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -66,6 +69,7 @@ public class SwingMain {
 	/** Pantalla de acceso; al entrar con una cuenta se abre el menu con la sesion obtenida */
 	private static void mostrarLogin() {
 		new LoginController(new LoginModel(), new LoginView(), sesion -> {
+			RegistroAcciones.iniciar(sesion); // HU 37117: un fichero de log por usuario y sesion
 			SwingMain window = new SwingMain(sesion);
 			window.frame.setVisible(true);
 		}).initController();
@@ -113,6 +117,7 @@ public class SwingMain {
 		boton.setName("btn" + funcionalidad.name());
 		boton.addActionListener(e -> SwingUtil.exceptionWrapper(() -> {
 			Permisos.exigir(sesion.getRol(), funcionalidad);
+			RegistroAcciones.registrar("Abrir opción", funcionalidad.getNombre());
 			accion.run();
 		}));
 		return boton;
@@ -130,6 +135,7 @@ public class SwingMain {
 		JButton btnCerrarSesion = new JButton(MenuPrincipal.textoSalida(sesion));
 		btnCerrarSesion.setName("btnCerrarSesion");
 		btnCerrarSesion.addActionListener(e -> {
+			RegistroAcciones.cerrar();
 			mostrarLogin(); // primero se abre el acceso para que nunca falte una ventana abierta
 			frame.dispose();
 		});
@@ -139,7 +145,10 @@ public class SwingMain {
 	/** Opciones de arranque de la base de datos, solo para el gerente mientras no haya otra forma de cargar datos */
 	private void anadirInicializacionBd(JPanel cuerpo) {
 		JButton btnInicializarBaseDeDatos = new JButton("Inicializar Base de Datos en Blanco");
-		btnInicializarBaseDeDatos.addActionListener(e -> new Database().createDatabase(false));
+		btnInicializarBaseDeDatos.addActionListener(e -> {
+			new Database().createDatabase(false);
+			RegistroAcciones.registrar("Inicializar base de datos", "en blanco");
+		});
 		cuerpo.add(btnInicializarBaseDeDatos, "growx");
 
 		JButton btnCargarDatosIniciales = new JButton("Cargar Datos Iniciales para Pruebas");
@@ -147,6 +156,7 @@ public class SwingMain {
 			Database db = new Database();
 			db.createDatabase(false);
 			db.loadDatabase();
+			RegistroAcciones.registrar("Inicializar base de datos", "con datos de pruebas");
 		});
 		cuerpo.add(btnCargarDatosIniciales, "growx");
 	}
@@ -158,6 +168,12 @@ public class SwingMain {
 		frame = new JFrame();
 		frame.setTitle("Main");
 		frame.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+		frame.addWindowListener(new WindowAdapter() { // cerrar la ventana tambien cierra la sesion del log
+			@Override
+			public void windowClosing(WindowEvent e) {
+				RegistroAcciones.cerrar();
+			}
+		});
 		frame.getContentPane().setLayout(new BorderLayout());
 		frame.getContentPane().add(etiquetaSesion(), BorderLayout.NORTH);
 
