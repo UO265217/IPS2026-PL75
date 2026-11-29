@@ -11,7 +11,8 @@ public enum Funcionalidad {
 	MI_HORARIO_SEMANAL("Ver mi horario semanal"),
 	RESERVAR_INSTALACION("Reservar instalación"),
 	ASIGNAR_ENTRENAMIENTO("Asignar entrenamiento a instalación"),
-	PROGRAMAR_JARDINERIA("Programar labor de jardinería");
+	PROGRAMAR_JARDINERIA("Programar labor de jardinería"),
+	REGISTRO_ACCIONES("Registro de acciones");
 
 	private final String nombre;
 

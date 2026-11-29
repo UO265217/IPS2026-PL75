@@ -2,6 +2,9 @@ package giis.ips;
 
 import giis.ips.util.Database;
 import giis.ips.util.SwingUtil;
+import giis.ips.log.LogController;
+import giis.ips.log.LogModel;
+import giis.ips.log.LogView;
 import giis.ips.log.RegistroAcciones;
 import giis.ips.login.Funcionalidad;
 import giis.ips.login.LoginController;
@@ -102,6 +105,9 @@ public class SwingMain {
 					.initController();
 		case PROGRAMAR_JARDINERIA:
 			return () -> new JardineriaController(new JardineriaModel(), new JardineriaView()).initController();
+		case REGISTRO_ACCIONES:
+			return () -> new LogController(new LogModel(java.nio.file.Paths.get(RegistroAcciones.CARPETA)), new LogView())
+					.initController();
 		default:
 			throw new IllegalArgumentException("Funcionalidad sin pantalla: " + funcionalidad);
 		}

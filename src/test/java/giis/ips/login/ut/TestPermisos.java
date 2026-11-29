@@ -31,6 +31,12 @@ class TestPermisos {
 	}
 
 	@Test
+	void soloElGerenteConsultaElLog() {
+		for (Rol r : Rol.values())
+			assertEquals(r == Rol.GERENTE, Permisos.puedeAcceder(r, Funcionalidad.REGISTRO_ACCIONES), r.name());
+	}
+
+	@Test
 	void soloElGerenteGestionaEmpleados() {
 		for (Rol r : Rol.values()) {
 			boolean esGerente = r == Rol.GERENTE;
