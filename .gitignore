@@ -8,3 +8,6 @@ target
 .settings
 
 .docs
+
+#logs de acciones de cada sesion (HU 37117)
+logs

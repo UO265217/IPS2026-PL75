@@ -12,6 +12,7 @@ import javax.swing.JSpinner;
 
 import giis.ips.reservas.InstalacionEntity;
 import giis.ips.util.ApplicationException;
+import giis.ips.log.RegistroAcciones;
 import giis.ips.util.SwingUtil;
 
 /**
@@ -167,6 +168,7 @@ public class EntrenamientoController {
 		}
 
 		List<UsoInstalacionDTO> eliminados = model.asignar(e);
+		RegistroAcciones.registrar("Asignar entrenamiento", descripcion);
 		JOptionPane.showMessageDialog(view.getFrame(),
 				"Entrenamiento asignado: " + descripcion + "."
 						+ (eliminados.isEmpty() ? "" : (eliminados.size() == 1 ? "\nSe ha eliminado " : "\nSe han eliminado ") + resumirAfectados(eliminados) + "."),
