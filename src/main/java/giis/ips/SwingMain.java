@@ -1,5 +1,9 @@
 package giis.ips;
 
+import giis.ips.alertas.AlertasCoberturaController;
+import giis.ips.alertas.AlertasCoberturaModel;
+import giis.ips.alertas.AlertasCoberturaView;
+import giis.ips.login.Rol;
 import giis.ips.util.Database;
 import giis.ips.util.SwingUtil;
 import giis.ips.log.LogController;
@@ -36,6 +40,7 @@ import giis.ips.reservas.ReservaView;
 
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
+import java.time.LocalDate;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JButton;
@@ -75,6 +80,9 @@ public class SwingMain {
 			RegistroAcciones.iniciar(sesion); // HU 37117: un fichero de log por usuario y sesion
 			SwingMain window = new SwingMain(sesion);
 			window.frame.setVisible(true);
+			if (sesion.getRol() == Rol.GERENTE) // HU 37119: aviso de franjas de la tienda sin personal suficiente
+				new AlertasCoberturaController(new AlertasCoberturaModel(), new AlertasCoberturaView(window.frame))
+						.mostrarSiHayAlertas(LocalDate.now());
 		}).initController();
 	}
 
