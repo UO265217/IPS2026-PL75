@@ -1,4 +1,5 @@
 --Datos para carga inicial de la base de datos (pruebas)
+delete from vacaciones;
 delete from usuario;
 delete from labor_jardineria;
 delete from reserva;
@@ -142,3 +143,9 @@ insert into usuario(nombreUsuario, contrasena, empleadoId)
     select 'marcos', 'd52d73c7f98eaf8689eb9203765ff63c991ae2948d84ca348ab5d986ebeb6ff6', id from empleado where dni = '23456789D';
 insert into usuario(nombreUsuario, contrasena, empleadoId)
     select 'raul', '16f04c3e2876cf0054398f1093f0e6913ecb5064cb60ae6bee899c0e16f46418', id from empleado where dni = '13572468F';
+
+--Vacaciones de ejemplo (HU 37118): Pedro lleva 14 de sus 22 dias (del 3 al 9 de agosto y del 21 al 27 de diciembre)
+insert into vacaciones(empleadoId, fechaInicio, fechaFin)
+    select id, '2026-08-03', '2026-08-09' from empleado where dni = '88888888Y';
+insert into vacaciones(empleadoId, fechaInicio, fechaFin)
+    select id, '2026-12-21', '2026-12-27' from empleado where dni = '88888888Y';

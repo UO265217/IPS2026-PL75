@@ -16,7 +16,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import javax.swing.JPanel;
 import javax.swing.JViewport;
@@ -52,11 +54,14 @@ public class HorarioSemanalPanel extends JPanel implements Scrollable {
 	private static final Color BORDE_SELECCION = new Color(0x1E, 0x64, 0xC8);
 	private static final Color FONDO_MARCADO = new Color(0xFF, 0xF6, 0xE0);
 	private static final Color CABECERA_MARCADO = new Color(0xFB, 0xCB, 0x96);
+	private static final Color FONDO_VACACIONES = new Color(0xD6, 0xE6, 0xFF);
+	private static final Color TEXTO_VACACIONES = new Color(0x1E, 0x4A, 0x96);
 
 	private List<HorarioEntity> turnos = new ArrayList<>();
 	private HorarioEntity seleccionado; // turno pulsado o null si no hay ninguno
 	private LocalDate lunes; // lunes de la semana mostrada o null si es el horario semanal por defecto
 	private LocalDate marcado; // dia de la semana que se resalta o null si no se resalta ninguno
+	private Set<Integer> vacaciones = new HashSet<>(); // dias de la semana (1 = lunes ... 7) de vacaciones
 	private final int desde = HORA_DESDE;
 	private final int hasta = HORA_HASTA;
 
@@ -79,6 +84,12 @@ public class HorarioSemanalPanel extends JPanel implements Scrollable {
 	public void setTurnos(List<HorarioEntity> turnos) {
 		this.turnos = turnos == null ? new ArrayList<>() : turnos;
 		seleccionado = null;
+		repaint();
+	}
+
+	/** Dias de la semana (1 = lunes ... 7 = domingo) que se muestran como vacaciones, sin turnos (HU 37118) */
+	public void setVacaciones(Set<Integer> dias) {
+		this.vacaciones = dias == null ? new HashSet<>() : dias;
 		repaint();
 	}
 
@@ -177,6 +188,13 @@ public class HorarioSemanalPanel extends JPanel implements Scrollable {
 			g.fillRect(x(colMarcada), 0, x(colMarcada + 1) - x(colMarcada), ALTO_CABECERA);
 		}
 
+		// Dias de vacaciones: columna en azul claro con la palabra Vacaciones
+		for (int dia : vacaciones)
+			if (dia >= 1 && dia <= 7) {
+				g.setColor(FONDO_VACACIONES);
+				g.fillRect(x(dia - 1), ALTO_CABECERA, x(dia) - x(dia - 1), fondo - ALTO_CABECERA);
+			}
+
 		// Lineas horizontales: continua en cada hora y punteada en cada media hora
 		Stroke continua = g.getStroke();
 		Stroke punteada = new BasicStroke(1, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 1, new float[] { 2, 2 }, 0);
@@ -210,6 +228,13 @@ public class HorarioSemanalPanel extends JPanel implements Scrollable {
 		}
 		g.setColor(LINEA_HORA);
 		g.drawLine(getWidth() - 1, 0, getWidth() - 1, fondo);
+
+		g.setColor(TEXTO_VACACIONES);
+		for (int dia : vacaciones)
+			if (dia >= 1 && dia <= 7) {
+				String texto = "Vacaciones";
+				g.drawString(texto, (x(dia - 1) + x(dia)) / 2 - fm.stringWidth(texto) / 2, ALTO_CABECERA + fm.getAscent() + 8);
+			}
 
 		for (HorarioEntity h : turnos)
 			pintarTurno(g, h);

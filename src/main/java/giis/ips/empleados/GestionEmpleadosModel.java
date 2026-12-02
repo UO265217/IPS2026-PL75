@@ -75,6 +75,7 @@ public class GestionEmpleadosModel {
 		cuentas.eliminar(id); // su cuenta de acceso (HU 37116)
 		db.executeUpdate("update equipo set entrenadorId = null where entrenadorId = ?", id); // su equipo se queda sin entrenador
 		db.executeUpdate("delete from horario where empleadoId = ?", id); // sus turnos (HU 35203)
+		db.executeUpdate("delete from vacaciones where empleadoId = ?", id); // sus vacaciones (HU 37118)
 		db.executeUpdate("delete from empleado where id = ?", id);
 	}
 

@@ -3,12 +3,14 @@ package giis.ips.login;
 import java.util.EnumSet;
 import java.util.Set;
 
+import giis.ips.empleados.TipoEmpleado;
 import giis.ips.util.ApplicationException;
 
 /**
  * Que puede hacer cada rol (HU 37116). El gerente accede a todo, incluido reservar instalaciones para los usuarios
  * externos; cada empleado accede a las funcionalidades de su posicion (el entrenador a los entrenamientos,
- * jardineria a sus labores) y a ver su propio horario
+ * jardineria a sus labores), a ver su propio horario y, los no deportivos, a registrar sus vacaciones; solo el
+ * gerente consulta las vacaciones de todos
  */
 public final class Permisos {
 
@@ -23,9 +25,13 @@ public final class Permisos {
 		case ENTRENADOR:
 			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.ASIGNAR_ENTRENAMIENTO);
 		case JARDINERIA:
-			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.PROGRAMAR_JARDINERIA);
-		default:
-			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL);
+			return EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.MIS_VACACIONES,
+					Funcionalidad.PROGRAMAR_JARDINERIA);
+		default: // el resto de no deportivos registran sus vacaciones (HU 37118); los jugadores no
+			EnumSet<Funcionalidad> permitidas = EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL);
+			if (rol.getPosicion().getTipo() == TipoEmpleado.NO_DEPORTIVO)
+				permitidas.add(Funcionalidad.MIS_VACACIONES);
+			return permitidas;
 		}
 	}
 

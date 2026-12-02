@@ -9,6 +9,7 @@ import giis.ips.entrenamientos.EntrenamientoModel;
 import giis.ips.entrenamientos.UsoInstalacionDTO;
 import giis.ips.reservas.FranjaDTO;
 import giis.ips.reservas.InstalacionEntity;
+import giis.ips.vacaciones.VacacionesModel;
 import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
 
@@ -159,6 +160,8 @@ public class JardineriaModel {
 		validateCondition(labor.getFecha() != null && !labor.getFecha().isEmpty(), "Hay que indicar la fecha de la labor");
 		LocalDate fecha = LocalDate.parse(labor.getFecha());
 		validateCondition(!fecha.isBefore(hoy), "No se puede programar una labor en una fecha pasada");
+		validateCondition(!new VacacionesModel().estaDeVacaciones(labor.getEmpleadoId(), fecha),
+				empleado.get(0)[0] + " está de vacaciones ese día: no se le puede programar una labor");
 
 		String motivo = motivoNoProgramable(labor.getHoraInicio(), labor.getHoraFin(), (String) empleado.get(0)[0],
 				getTurnos(labor.getEmpleadoId(), fecha), getLaboresJardinero(labor.getEmpleadoId(), fecha),

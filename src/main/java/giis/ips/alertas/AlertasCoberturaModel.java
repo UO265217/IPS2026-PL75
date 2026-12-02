@@ -12,6 +12,8 @@ import giis.ips.empleados.HorarioEspecificoEntity;
 import giis.ips.empleados.Posicion;
 import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
+import giis.ips.vacaciones.VacacionesEntity;
+import giis.ips.vacaciones.VacacionesModel;
 
 /**
  * Deteccion de las franjas de los proximos dias en las que trabajan menos de {@value #MIN_EMPLEADOS} empleados
@@ -20,6 +22,7 @@ import giis.ips.util.Database;
  * <li>Empleados de la tienda: los de posicion encargado de tienda y empleado de tienda.</li>
  * <li>Un empleado trabaja en una franja si esta queda dentro de uno de sus turnos de ese dia: los del horario de
  * dia especifico si tiene alguno en esa fecha y, si no, los del horario periodico de ese dia de la semana.</li>
+ * <li>Los empleados de vacaciones (HU 37118) no cuentan ese dia.</li>
  * <li>Solo se miran dias futuros: desde el dia siguiente a hoy.</li>
  * </ul>
  */
@@ -29,6 +32,7 @@ public class AlertasCoberturaModel {
 	public static final int DIAS_ANALIZADOS = 14;
 
 	private Database db = new Database();
+	private VacacionesModel vacaciones = new VacacionesModel();
 
 	/** Alertas de los proximos {@value #DIAS_ANALIZADOS} dias, ordenadas por fecha y franja */
 	public List<AlertaCobertura> getAlertas(LocalDate hoy) {
@@ -74,9 +78,14 @@ public class AlertasCoberturaModel {
 			especificos.computeIfAbsent(h.getFecha(), f -> new ArrayList<>())
 					.add(new int[] { h.getHoraInicio(), h.getHoraFin() });
 
+		List<VacacionesEntity> deVacaciones = vacaciones.getVacaciones(empleadoId);
 		List<List<int[]>> resultado = new ArrayList<>();
 		for (int d = 0; d < dias; d++) {
 			LocalDate fecha = desde.plusDays(d);
+			if (VacacionesModel.contiene(deVacaciones, fecha)) { // de vacaciones no trabaja
+				resultado.add(new ArrayList<>());
+				continue;
+			}
 			List<int[]> delDia = especificos.get(fecha.toString());
 			if (delDia == null) { // sin horario de dia especifico: el periodico de ese dia de la semana
 				delDia = new ArrayList<>();
