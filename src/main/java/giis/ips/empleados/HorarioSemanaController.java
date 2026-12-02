@@ -97,6 +97,7 @@ public class HorarioSemanaController {
 			for (HorarioEntity h : turnos)
 				totalMinutos += h.getHoraFin() - h.getHoraInicio();
 		view.getPanelHorario().setTurnos(turnos);
+		view.getPanelHorario().setVacaciones(hay ? model.getDiasDeVacaciones(seleccionado.getId(), lunes) : null);
 		view.getLblTotal().setText(hay ? "Total de la semana: " + formatearHora(totalMinutos) + " horas" : " ");
 	}
 

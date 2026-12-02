@@ -9,6 +9,8 @@ public enum Funcionalidad {
 	GESTION_EMPLEADOS("Modificar y eliminar empleados"),
 	HORARIOS_EMPLEADOS("Horarios de empleados"),
 	MI_HORARIO_SEMANAL("Ver mi horario semanal"),
+	MIS_VACACIONES("Mis vacaciones"),
+	VACACIONES_EMPLEADOS("Vacaciones de los empleados"),
 	RESERVAR_INSTALACION("Reservar instalación"),
 	ASIGNAR_ENTRENAMIENTO("Asignar entrenamiento a instalación"),
 	PROGRAMAR_JARDINERIA("Programar labor de jardinería"),

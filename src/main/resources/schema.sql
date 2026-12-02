@@ -1,3 +1,4 @@
+drop table if exists vacaciones;
 drop table if exists usuario;
 drop table if exists labor_jardineria;
 drop table if exists reserva;
@@ -114,4 +115,14 @@ create table usuario (
     contrasena varchar(64) not null
                       check (length(contrasena) > 0),
     empleadoId integer not null unique references empleado(id)
+);
+
+--Periodos de vacaciones de los empleados no deportivos (HU 37118), con la fecha de inicio y la de fin incluidas.
+--Los registra el propio empleado; no pueden empezar antes de hoy, solaparse entre si ni sumar mas de 22 dias al año
+create table vacaciones (
+    id integer primary key autoincrement,
+    empleadoId integer not null references empleado(id),
+    fechaInicio date not null,
+    fechaFin date not null,
+    check (fechaInicio <= fechaFin)
 );

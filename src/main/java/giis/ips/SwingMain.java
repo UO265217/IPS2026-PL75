@@ -5,6 +5,11 @@ import giis.ips.alertas.AlertasCoberturaModel;
 import giis.ips.alertas.AlertasCoberturaView;
 import giis.ips.login.Rol;
 import giis.ips.util.Database;
+import giis.ips.vacaciones.VacacionesController;
+import giis.ips.vacaciones.VacacionesEmpleadosController;
+import giis.ips.vacaciones.VacacionesEmpleadosView;
+import giis.ips.vacaciones.VacacionesModel;
+import giis.ips.vacaciones.VacacionesView;
 import giis.ips.util.SwingUtil;
 import giis.ips.log.LogController;
 import giis.ips.log.LogModel;
@@ -106,6 +111,11 @@ public class SwingMain {
 			return () -> new HorarioController(new HorarioModel(), new HorarioView()).initController();
 		case MI_HORARIO_SEMANAL:
 			return () -> new HorarioSemanaController(new HorarioModel(), new HorarioSemanaView()).initController();
+		case MIS_VACACIONES:
+			return () -> new VacacionesController(new VacacionesModel(), new VacacionesView(), sesion).initController();
+		case VACACIONES_EMPLEADOS:
+			return () -> new VacacionesEmpleadosController(new VacacionesModel(), new VacacionesEmpleadosView())
+					.initController();
 		case RESERVAR_INSTALACION:
 			return () -> new ReservaController(new ReservaModel(), new ReservaView()).initController();
 		case ASIGNAR_ENTRENAMIENTO:

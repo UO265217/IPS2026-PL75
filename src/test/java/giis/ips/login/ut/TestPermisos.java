@@ -62,10 +62,25 @@ class TestPermisos {
 
 	@Test
 	void gestorDeInstalacionesSoloVeSuHorario() {
-		assertEquals(EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL), Permisos.deRol(Rol.GESTOR_INSTALACIONES));
+		assertEquals(EnumSet.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.MIS_VACACIONES),
+				Permisos.deRol(Rol.GESTOR_INSTALACIONES));
 		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.RESERVAR_INSTALACION));
 		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.ASIGNAR_ENTRENAMIENTO));
 		assertFalse(Permisos.puedeAcceder(Rol.GESTOR_INSTALACIONES, Funcionalidad.PROGRAMAR_JARDINERIA));
+	}
+
+	@Test
+	void soloLosNoDeportivosRegistranVacaciones() {
+		for (Rol r : Rol.values())
+			assertEquals(r.getPosicion().getTipo() == giis.ips.empleados.TipoEmpleado.NO_DEPORTIVO,
+					Permisos.puedeAcceder(r, Funcionalidad.MIS_VACACIONES), "MIS_VACACIONES para " + r);
+	}
+
+	@Test
+	void soloElGerenteConsultaLasVacacionesDeTodos() {
+		for (Rol r : Rol.values())
+			assertEquals(r == Rol.GERENTE, Permisos.puedeAcceder(r, Funcionalidad.VACACIONES_EMPLEADOS),
+					"VACACIONES_EMPLEADOS para " + r);
 	}
 
 	@Test

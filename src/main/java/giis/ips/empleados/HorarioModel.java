@@ -10,11 +10,13 @@ import java.util.Set;
 
 import giis.ips.util.ApplicationException;
 import giis.ips.util.Database;
+import giis.ips.vacaciones.VacacionesModel;
 
 /**
  * Acceso a datos y reglas de negocio de los horarios periodicos de los empleados no deportivos (HU 35203),
  * de sus horarios de dia especifico (HU 35204)
- * y de su horario en una semana concreta del calendario (HU 35205).
+ * y de su horario en una semana concreta del calendario (HU 35205), donde los dias de vacaciones (HU 37118)
+ * no tienen turnos.
  * Recibe los turnos ya validados sintacticamente por el controlador
  * y comprueba aqui las validaciones semanticas.
  */
@@ -23,6 +25,7 @@ public class HorarioModel {
 	public static final int MINUTOS_SEMANA = 40 * 60;
 
 	private Database db = new Database();
+	private VacacionesModel vacaciones = new VacacionesModel();
 
 	/** Empleados no deportivos, ordenados por apellido y nombre */
 	public List<EmpleadoEntity> getEmpleadosNoDeportivos() {
@@ -85,10 +88,12 @@ public class HorarioModel {
 	 * Turnos del empleado en la semana de la fecha indicada, ordenados por dia y hora de inicio.
 	 * Si un dia tiene horario de dia especifico, este sustituye en su totalidad al periodico de ese dia;
 	 * los turnos especificos se devuelven con el dia de la semana de su fecha y marcados como especificos.
+	 * Los dias en que el empleado esta de vacaciones no tienen turnos (el horario periodico no se borra).
 	 */
 	public List<HorarioEntity> getHorarioSemana(int empleadoId, LocalDate fecha) {
 		validateCondition(esNoDeportivo(empleadoId), "Solo los empleados no deportivos tienen horario");
 		LocalDate lunes = getLunes(fecha);
+		Set<Integer> diasVacaciones = vacaciones.diasDeVacaciones(empleadoId, lunes);
 		String sql = "select id, empleadoId, fecha, horaInicio, horaFin from horario_especifico"
 				+ " where empleadoId = ? and fecha between ? and ?";
 		List<HorarioEspecificoEntity> especificos = db.executeQueryPojo(HorarioEspecificoEntity.class, sql,
@@ -104,14 +109,20 @@ public class HorarioModel {
 			h.setHoraInicio(e.getHoraInicio());
 			h.setHoraFin(e.getHoraFin());
 			h.setEspecifico(true);
-			semana.add(h);
+			if (!diasVacaciones.contains(h.getDiaSemana()))
+				semana.add(h);
 			diasEspecificos.add(h.getDiaSemana());
 		}
 		for (HorarioEntity h : getHorarios(empleadoId))
-			if (!diasEspecificos.contains(h.getDiaSemana()))
+			if (!diasEspecificos.contains(h.getDiaSemana()) && !diasVacaciones.contains(h.getDiaSemana()))
 				semana.add(h);
 		semana.sort(Comparator.comparingInt(HorarioEntity::getDiaSemana).thenComparingInt(HorarioEntity::getHoraInicio));
 		return semana;
+	}
+
+	/** Dias (1 = lunes ... 7 = domingo) de la semana de la fecha en los que el empleado esta de vacaciones */
+	public Set<Integer> getDiasDeVacaciones(int empleadoId, LocalDate fecha) {
+		return vacaciones.diasDeVacaciones(empleadoId, getLunes(fecha));
 	}
 
 	/** Turnos de dia especifico del empleado en la fecha indicada, ordenados por hora de inicio */
@@ -137,6 +148,8 @@ public class HorarioModel {
 				"El turno debe estar dentro del mismo día (de 00:00 a 24:00)");
 
 		LocalDate fecha = LocalDate.parse(turno.getFecha());
+		validateCondition(!vacaciones.estaDeVacaciones(turno.getEmpleadoId(), fecha),
+				"El empleado está de vacaciones ese día: no se le puede añadir un horario específico");
 		int minutosDia = 0;
 		for (HorarioEspecificoEntity h : getHorariosEspecificos(turno.getEmpleadoId(), fecha)) {
 			validateCondition(turno.getHoraInicio() >= h.getHoraFin() || turno.getHoraFin() <= h.getHoraInicio(),

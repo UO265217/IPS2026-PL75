@@ -35,14 +35,15 @@ class TestMenuPrincipal {
 
 	@Test
 	void elGestorDeInstalacionesSoloVeSuHorario() {
-		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL), MenuPrincipal.opciones(Rol.GESTOR_INSTALACIONES));
+		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.MIS_VACACIONES),
+				MenuPrincipal.opciones(Rol.GESTOR_INSTALACIONES));
 	}
 
 	@Test
 	void elEmpleadoSoloVeLasDeSuPosicion() {
 		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.ASIGNAR_ENTRENAMIENTO),
 				MenuPrincipal.opciones(Rol.ENTRENADOR));
-		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.PROGRAMAR_JARDINERIA),
+		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.MIS_VACACIONES, Funcionalidad.PROGRAMAR_JARDINERIA),
 				MenuPrincipal.opciones(Rol.JARDINERIA));
 	}
 
@@ -55,7 +56,8 @@ class TestMenuPrincipal {
 
 	@Test
 	void elEmpleadoSinFuncionalidadesPropiasVeSoloSuHorario() {
-		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL), MenuPrincipal.opciones(Rol.COCINA));
+		assertEquals(List.of(Funcionalidad.MI_HORARIO_SEMANAL, Funcionalidad.MIS_VACACIONES),
+				MenuPrincipal.opciones(Rol.COCINA));
 		assertFalse(MenuPrincipal.sinOpciones(Rol.COCINA));
 	}
 
